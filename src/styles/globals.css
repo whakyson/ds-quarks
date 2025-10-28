@@ -1,0 +1,602 @@
+@import "tailwindcss";
+
+@layer base {
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url(https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZJhiI2B.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  /* ============================================
+     QUARKS +ENERGIA DESIGN SYSTEM
+     Sistema de Tokens - Engenharia Humana
+     Baseado no Design System do Banco Inter
+     ============================================ */
+
+  :root {
+    /* ============================================
+       COLOR TOKENS - PRIMITIVE
+       ============================================ */
+    
+    /* PRIMARY - QUARKS Orange */
+    --quarks-orange-50: 28 100% 97%;
+    --quarks-orange-100: 28 100% 94%;
+    --quarks-orange-200: 28 100% 88%;
+    --quarks-orange-300: 28 100% 78%;
+    --quarks-orange-400: 28 100% 65%;
+    --quarks-orange-500: 28 100% 50%;  /* Base #FF7A00 */
+    --quarks-orange-600: 28 100% 45%;  /* #E66D00 */
+    --quarks-orange-700: 28 90% 40%;   /* #CC6000 */
+    --quarks-orange-800: 28 85% 35%;
+    --quarks-orange-900: 28 80% 25%;
+
+    /* NEUTRAL - Grays */
+    --quarks-neutral-50: 0 0% 98%;     /* #FAFAFA */
+    --quarks-neutral-100: 220 13% 96%; /* #F4F5F6 */
+    --quarks-neutral-200: 220 13% 92%; /* #E8E9EB */
+    --quarks-neutral-300: 215 15% 85%; /* #D4D8DD */
+    --quarks-neutral-400: 220 13% 69%; /* #ADB3BC */
+    --quarks-neutral-500: 217 7% 45%;  /* #6C737E */
+    --quarks-neutral-600: 220 13% 38%; /* #525861 */
+    --quarks-neutral-700: 218 11% 30%; /* #3F444C */
+    --quarks-neutral-800: 222 8.3% 18.2%; /* #1E232A */
+    --quarks-neutral-900: 220 13% 12%; /* #1A1D23 */
+
+    /* ERROR - Red (minimal - apenas para validações) */
+    --quarks-error-50: 0 86% 97%;
+    --quarks-error-500: 0 84% 60%;  /* #EF4444 */
+    --quarks-error-700: 0 74% 42%;
+
+    /* ============================================
+       SEMANTIC TOKENS (Application Layer)
+       ============================================ */
+    
+    /* Background - Material 3 Style */
+    --background-primary: 0 0% 100%;        /* White - main surface */
+    --background-secondary: 0 0% 98%;       /* #FAFAFA - elevated surface */
+    --background-tertiary: 220 13% 96%;     /* #F4F5F6 - subtle surface */
+    --background-inverse: 222 8.3% 18.2%;
+    --background-overlay: 0 0% 0%;
+
+    /* Text - HIERARQUIA PROGRESSIVA E HARMÔNICA */
+    /* Nível 1: Máxima Importância (AAA - 15.8:1) */
+    --text-heading: 222 8.3% 18.2%;        /* Neutral 800 - H1, títulos principais críticos */
+    
+    /* Nível 2-3: Alta Importância (AAA - 9.2:1) ⭐ BASE */
+    --text-emphasis: 218 11% 30%;          /* Neutral 700 - H2-H3, conteúdo em destaque */
+    --text-body: 218 11% 30%;              /* Neutral 700 - Corpo de texto padrão */
+    
+    /* Nível 4: Média-Alta Importância (AAA - 7.1:1) */
+    --text-subheading: 220 13% 38%;        /* Neutral 600 - H4-H6, subtítulos */
+    
+    /* Nível 5-6: Média Importância (AA+ - 4.6:1) */
+    --text-label: 217 7% 45%;              /* Neutral 500 - Labels, navegação, UI */
+    --text-caption: 217 7% 45%;            /* Neutral 500 - Captions, timestamps */
+    
+    /* Nível 7-8: Baixa Importância (AA Large) */
+    --text-muted: 220 13% 69%;             /* Neutral 400 - Desenfatizado (18px+) */
+    --text-placeholder: 220 13% 69%;       /* Neutral 400 - Placeholders */
+    
+    /* Nível 9: Desabilitado */
+    --text-disabled: 215 15% 85%;          /* Neutral 300 - Apenas desabilitados */
+    
+    /* Especiais */
+    --text-link: 28 100% 50%;              /* Orange 500 - Links e ações */
+    --text-link-hover: 28 100% 45%;        /* Orange 600 - Hover em links */
+    --text-error: 0 74% 42%;               /* Error 700 - Mensagens de erro (4.7:1) */
+    --text-inverse: 0 0% 100%;             /* Branco - Texto em fundos escuros */
+    
+    /* Sobre fundos coloridos */
+    --text-on-primary: 0 0% 100%;          /* Texto em laranja */
+    --text-on-error: 0 0% 100%;            /* Texto em vermelho */
+    --text-on-dark: 0 0% 100%;             /* Texto em fundos escuros */
+    
+    /* LEGACY (deprecated - usar novos tokens) */
+    --text-primary: 218 11% 30%;           /* DEPRECATED: Use --text-body */
+    --text-secondary: 217 7% 45%;          /* DEPRECATED: Use --text-label */
+    --text-tertiary: 220 13% 69%;          /* DEPRECATED: Use --text-muted */
+
+    /* Border */
+    --border-default: 215 15% 85%;
+    --border-strong: 220 13% 69%;
+    --border-active: 220 13% 38%;       /* Estado de foco/ativo sutil */
+    --border-subtle: 220 13% 92%;
+    --border-inverse: 222 8.3% 18.2%;
+
+    /* Action (Interactive elements) */
+    --action-primary: 28 100% 50%;
+    --action-primary-hover: 28 100% 45%;
+    --action-primary-active: 28 90% 40%;
+    --action-primary-foreground: 0 0% 100%;
+
+    --action-secondary: 220 13% 96%;
+    --action-secondary-hover: 220 13% 92%;
+    --action-secondary-active: 215 15% 85%;
+    --action-secondary-foreground: 222 8.3% 18.2%;
+
+    --action-outline: 0 0% 100%;
+    --action-outline-hover: 220 13% 96%;
+    --action-outline-active: 220 13% 92%;
+    --action-outline-foreground: 222 8.3% 18.2%;
+
+    --action-ghost: transparent;
+    --action-ghost-hover: 220 13% 96%;
+    --action-ghost-active: 220 13% 92%;
+    --action-ghost-foreground: 222 8.3% 18.2%;
+
+    /* State - Minimal */
+    --state-error: 0 84% 60%;
+    --state-error-bg: 0 86% 97%;
+    --state-error-foreground: 0 74% 42%;
+
+    /* Focus - REFINADO: ring sutil, não agressivo */
+    --focus-ring: 220 13% 85%;  /* Cinza neutro ao invés de laranja */
+    --focus-ring-offset: 0 0% 100%;
+
+    /* ============================================
+       SPACING SCALE (8pt Grid)
+       ============================================ */
+    --space-0: 0;
+    --space-1: 0.25rem;  /* 4px */
+    --space-2: 0.5rem;   /* 8px */
+    --space-3: 0.75rem;  /* 12px */
+    --space-4: 1rem;     /* 16px */
+    --space-5: 1.25rem;  /* 20px */
+    --space-6: 1.5rem;   /* 24px */
+    --space-7: 1.75rem;  /* 28px */
+    --space-8: 2rem;     /* 32px */
+    --space-10: 2.5rem;  /* 40px */
+    --space-12: 3rem;    /* 48px */
+    --space-14: 3.5rem;  /* 56px */
+    --space-16: 4rem;    /* 64px */
+    --space-20: 5rem;    /* 80px */
+    --space-24: 6rem;    /* 96px */
+    --space-32: 8rem;    /* 128px */
+    --space-40: 10rem;   /* 160px */
+    --space-48: 12rem;   /* 192px */
+    --space-64: 16rem;   /* 256px */
+
+    /* ============================================
+       TYPOGRAPHY SCALE
+       ============================================ */
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-display: "Inter", sans-serif;
+    --font-mono: "JetBrains Mono", "Courier New", monospace;
+
+    /* Font Sizes */
+    --font-size-xs: 0.75rem;    /* 12px */
+    --font-size-sm: 0.875rem;   /* 14px */
+    --font-size-base: 1rem;     /* 16px */
+    --font-size-lg: 1.125rem;   /* 18px */
+    --font-size-xl: 1.25rem;    /* 20px */
+    --font-size-2xl: 1.5rem;    /* 24px */
+    --font-size-3xl: 1.875rem;  /* 30px */
+    --font-size-4xl: 2.25rem;   /* 36px */
+    --font-size-5xl: 3rem;      /* 48px */
+    --font-size-6xl: 3.75rem;   /* 60px */
+    --font-size-7xl: 4.5rem;    /* 72px */
+
+    /* Font Weights */
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+
+    /* Line Heights - EXPANDIDO E SEMÂNTICO */
+    --line-height-none: 1;
+    --line-height-tight: 1.1;              /* Display large (>60px) */
+    --line-height-snug: 1.2;               /* Display medium, H1 */
+    --line-height-heading: 1.3;            /* H2-H3 */
+    --line-height-subheading: 1.4;         /* H4-H6, labels, UI */
+    --line-height-normal: 1.5;             /* Body small, captions */
+    --line-height-relaxed: 1.6;            /* Body medium/large, parágrafos */
+    --line-height-loose: 1.7;              /* Conteúdo de leitura longa */
+
+    /* Letter Spacing - EXPANDIDO E SEMÂNTICO */
+    --letter-spacing-tighter: -0.02em;     /* Display very large (>60px) */
+    --letter-spacing-tight: -0.01em;       /* Display medium, H1-H2 */
+    --letter-spacing-normal: 0em;          /* Headings, body */
+    --letter-spacing-wide: 0.01em;         /* Labels, buttons */
+    --letter-spacing-wider: 0.05em;        /* Tags uppercase */
+    --letter-spacing-widest: 0.08em;       /* Overlines, categorias uppercase */
+
+    /* ============================================
+       ELEVATION (Shadows) - Material 3 Style
+       ============================================ */
+    --shadow-none: 0 0 0 0 rgba(0,0,0,0);
+    --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 2px 8px 0 rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 4px 12px 0 rgba(0, 0, 0, 0.08);
+    --shadow-xl: 0 8px 24px 0 rgba(0, 0, 0, 0.12);
+    --shadow-2xl: 0 16px 48px 0 rgba(0, 0, 0, 0.16);
+
+    /* Focus Ring - Sutil */
+    --shadow-focus: 0 0 0 2px hsl(var(--focus-ring) / 0.5);
+
+    /* ============================================
+       BORDER RADIUS
+       ============================================ */
+    --radius-none: 0;
+    --radius-sm: 0.25rem;   /* 4px */
+    --radius-md: 0.5rem;    /* 8px */
+    --radius-lg: 0.75rem;   /* 12px */
+    --radius-xl: 1rem;      /* 16px */
+    --radius-2xl: 1.5rem;   /* 24px */
+    --radius-3xl: 2rem;     /* 32px */
+    --radius-full: 9999px;
+
+    /* ============================================
+       TRANSITIONS & ANIMATIONS
+       ============================================ */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slower: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* ============================================
+       COMPONENT-SPECIFIC TOKENS
+       ============================================ */
+    
+    /* Button */
+    --button-height-sm: 2.5rem;   /* 40px */
+    --button-height-md: 3rem;     /* 48px */
+    --button-height-lg: 3.5rem;   /* 56px */
+    --button-padding-x-sm: 1rem;
+    --button-padding-x-md: 1.5rem;
+    --button-padding-x-lg: 2rem;
+
+    /* Input */
+    --input-height-sm: 2.5rem;
+    --input-height-md: 3rem;
+    --input-height-lg: 3.5rem;
+    --input-padding-x: 1rem;
+    --input-padding-y: 0.75rem;
+
+    /* Card */
+    --card-padding-sm: 1rem;
+    --card-padding-md: 1.5rem;
+    --card-padding-lg: 2rem;
+    --card-radius: var(--radius-xl);
+
+    /* Container */
+    --container-max-width: 1280px;
+    --container-padding: 1.5rem;
+
+    /* Grid */
+    --grid-columns: 12;
+    --grid-gutter: 1.5rem;
+
+    /* Z-Index Scale */
+    --z-base: 0;
+    --z-dropdown: 1000;
+    --z-sticky: 1100;
+    --z-fixed: 1200;
+    --z-modal-backdrop: 1300;
+    --z-modal: 1400;
+    --z-popover: 1500;
+    --z-tooltip: 1600;
+    --z-toast: 1700;
+  }
+
+  /* ============================================
+     DARK MODE TOKENS
+     ============================================ */
+  .dark {
+    --background-primary: 222 8.3% 18.2%;
+    --background-secondary: 218 11% 30%;
+    --background-tertiary: 220 13% 38%;
+    --background-inverse: 0 0% 100%;
+
+    /* Text - Dark Mode */
+    --text-heading: 0 0% 98%;
+    --text-body: 0 0% 98%;
+    --text-emphasis: 0 0% 98%;
+    --text-subheading: 220 13% 92%;
+    --text-label: 220 13% 69%;
+    --text-caption: 220 13% 69%;
+    --text-muted: 217 7% 45%;
+    --text-placeholder: 217 7% 45%;
+    --text-disabled: 218 11% 30%;
+    --text-inverse: 222 8.3% 18.2%;
+    --text-on-dark: 0 0% 98%;
+    
+    /* Legacy */
+    --text-primary: 0 0% 98%;
+    --text-secondary: 220 13% 69%;
+    --text-tertiary: 217 7% 45%;
+
+    --border-default: 218 11% 30%;
+    --border-strong: 220 13% 38%;
+    --border-subtle: 222 8.3% 18.2%;
+
+    --action-secondary: 218 11% 30%;
+    --action-secondary-hover: 220 13% 38%;
+    --action-secondary-active: 220 13% 69%;
+
+    --action-outline-hover: 218 11% 30%;
+    --action-outline-active: 220 13% 38%;
+
+    --action-ghost-hover: 218 11% 30%;
+    --action-ghost-active: 220 13% 38%;
+
+    --focus-ring-offset: 222 8.3% 18.2%;
+  }
+
+  /* ============================================
+     BASE STYLES
+     ============================================ */
+  
+  * {
+    @apply border-[hsl(var(--border-default))];
+  }
+
+  body {
+    @apply bg-[hsl(var(--background-primary))] text-[hsl(var(--text-body))];
+    font-family: var(--font-sans);
+  }
+
+  /* ============================================
+     TYPOGRAPHY STYLES - QUARKS +Energia
+     ============================================ */
+  
+  h1 {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-5xl);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-4xl);
+    line-height: var(--line-height-snug);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-2xl);
+    line-height: var(--line-height-normal);
+    letter-spacing: var(--letter-spacing-normal);
+  }
+
+  h4 {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-xl);
+    line-height: var(--line-height-normal);
+  }
+
+  h5 {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-normal);
+  }
+
+  h6 {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+  }
+
+  p {
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-relaxed);
+  }
+
+  /* Focus Visible */
+  *:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+
+  /* Selection */
+::selection {
+  background-color: hsl(var(--action-primary) / 0.2);
+  color: hsl(var(--text-body));
+}
+
+  /* ============================================
+     TYPOGRAPHY UTILITY CLASSES
+     Sistema Semântico de Tipografia
+     ============================================ */
+  
+  /* DISPLAY STYLES - Landing Pages, Marketing */
+  .text-display-lg {
+    font-family: var(--font-display);
+    font-size: var(--font-size-7xl);      /* 72px */
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight); /* 1.1 */
+    letter-spacing: var(--letter-spacing-tighter); /* -0.02em */
+    color: hsl(var(--text-heading));
+  }
+
+  .text-display-md {
+    font-family: var(--font-display);
+    font-size: var(--font-size-6xl);      /* 60px */
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight); /* 1.1 */
+    letter-spacing: var(--letter-spacing-tight); /* -0.01em */
+    color: hsl(var(--text-heading));
+  }
+
+  .text-display-sm {
+    font-family: var(--font-display);
+    font-size: var(--font-size-5xl);      /* 48px */
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-snug); /* 1.2 */
+    letter-spacing: var(--letter-spacing-tight); /* -0.01em */
+    color: hsl(var(--text-heading));
+  }
+
+  /* HEADINGS - Apps, Dashboards, Conteúdo */
+  .text-h1 {
+    font-family: var(--font-display);
+    font-size: var(--font-size-4xl);      /* 36px */
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-snug); /* 1.2 */
+    letter-spacing: var(--letter-spacing-tight); /* -0.01em */
+    color: hsl(var(--text-heading));
+  }
+
+  .text-h2 {
+    font-family: var(--font-display);
+    font-size: var(--font-size-3xl);      /* 30px */
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-heading); /* 1.3 */
+    letter-spacing: var(--letter-spacing-normal);
+    color: hsl(var(--text-emphasis));     /* Neutral 700 */
+  }
+
+  .text-h3 {
+    font-family: var(--font-display);
+    font-size: var(--font-size-2xl);      /* 24px */
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-heading); /* 1.3 */
+    letter-spacing: var(--letter-spacing-normal);
+    color: hsl(var(--text-emphasis));     /* Neutral 700 */
+  }
+
+  .text-h4 {
+    font-family: var(--font-display);
+    font-size: var(--font-size-xl);       /* 20px */
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-subheading); /* 1.4 */
+    letter-spacing: var(--letter-spacing-normal);
+    color: hsl(var(--text-subheading));   /* Neutral 600 */
+  }
+
+  .text-h5 {
+    font-family: var(--font-display);
+    font-size: var(--font-size-lg);       /* 18px */
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-subheading); /* 1.4 */
+    letter-spacing: var(--letter-spacing-normal);
+    color: hsl(var(--text-subheading));   /* Neutral 600 */
+  }
+
+  .text-h6 {
+    font-family: var(--font-display);
+    font-size: var(--font-size-base);     /* 16px */
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-normal); /* 1.5 */
+    letter-spacing: var(--letter-spacing-normal);
+    color: hsl(var(--text-subheading));   /* Neutral 600 */
+  }
+
+  /* BODY TEXT - Conteúdo Principal */
+  .text-body-lg {
+    font-size: var(--font-size-lg);       /* 18px */
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-relaxed); /* 1.6 */
+    letter-spacing: var(--letter-spacing-normal);
+    color: hsl(var(--text-body));         /* Neutral 700 */
+  }
+
+  .text-body {
+    font-size: var(--font-size-base);     /* 16px */
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-relaxed); /* 1.6 */
+    letter-spacing: var(--letter-spacing-normal);
+    color: hsl(var(--text-body));         /* Neutral 700 */
+  }
+
+  .text-body-sm {
+    font-size: var(--font-size-sm);       /* 14px */
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-normal); /* 1.5 */
+    letter-spacing: var(--letter-spacing-normal);
+    color: hsl(var(--text-body));         /* Neutral 700 */
+  }
+
+  /* LABELS - UI Elements */
+  .text-label-lg {
+    font-size: var(--font-size-sm);       /* 14px */
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-subheading); /* 1.4 */
+    letter-spacing: var(--letter-spacing-normal);
+    color: hsl(var(--text-label));
+  }
+
+  .text-label {
+    font-size: var(--font-size-sm);       /* 14px */
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-subheading); /* 1.4 */
+    letter-spacing: var(--letter-spacing-wide); /* 0.01em */
+    color: hsl(var(--text-label));
+  }
+
+  .text-label-sm {
+    font-size: var(--font-size-xs);       /* 12px */
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-heading); /* 1.3 */
+    letter-spacing: var(--letter-spacing-wider); /* 0.05em */
+    color: hsl(var(--text-label));
+    text-transform: uppercase;
+  }
+
+  /* CAPTIONS - Metadata, Auxiliares */
+  .text-caption-lg {
+    font-size: var(--font-size-sm);       /* 14px */
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-subheading); /* 1.4 */
+    letter-spacing: var(--letter-spacing-normal);
+    color: hsl(var(--text-caption));
+  }
+
+  .text-caption {
+    font-size: var(--font-size-xs);       /* 12px */
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-subheading); /* 1.4 */
+    letter-spacing: var(--letter-spacing-normal);
+    color: hsl(var(--text-caption));
+  }
+
+  .text-overline {
+    font-size: var(--font-size-xs);       /* 12px */
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-heading); /* 1.3 */
+    letter-spacing: var(--letter-spacing-widest); /* 0.08em */
+    color: hsl(var(--text-caption));
+    text-transform: uppercase;
+  }
+
+  /* LINKS */
+  .text-link {
+    color: hsl(var(--text-link));
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    transition: color var(--transition-fast);
+  }
+
+  .text-link:hover {
+    color: hsl(var(--text-link-hover));
+  }
+
+  /* HELPERS - Estados */
+  .text-muted {
+    color: hsl(var(--text-muted));
+  }
+
+  .text-disabled {
+    color: hsl(var(--text-disabled));
+  }
+
+  .text-error {
+    color: hsl(var(--text-error));
+  }
+}
